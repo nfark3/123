@@ -1,0 +1,691 @@
+@import "tailwindcss";
+
+/* Telegram WebApp: добавляем отступ сверху чтобы контент был виден внизу */
+html, body {
+  min-height: 100vh;
+  min-height: 100dvh; /* dynamic viewport height для мобильных */
+}
+
+body {
+  padding-top: 150px; /* Отступ сверху для Telegram WebApp */
+}
+
+/* Для Telegram WebApp - контейнер с flex для прижатия к низу */
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* Шрифт Manrope - как в Lucky Jet */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200;
+  src: url('https://fonts.gstatic.com/s/manrope/v15/xn7gYHE41ni1AdIRggexSg.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 300;
+  src: url('https://fonts.gstatic.com/s/manrope/v15/xn7gYHE41ni1AdIRggexSg.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 400;
+  src: url('https://fonts.gstatic.com/s/manrope/v15/xn7gYHE41ni1AdIRggexSg.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  src: url('https://fonts.gstatic.com/s/manrope/v15/xn7gYHE41ni1AdIRggexSg.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  src: url('https://fonts.gstatic.com/s/manrope/v15/xn7gYHE41ni1AdIRggexSg.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  src: url('https://fonts.gstatic.com/s/manrope/v15/xn7gYHE41ni1AdIRggexSg.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 800;
+  src: url('https://fonts.gstatic.com/s/manrope/v15/xn7gYHE41ni1AdIRggexSg.woff2') format('woff2');
+}
+
+/* Шрифт Inter - для UI элементов */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  src: url('https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiJ-Ek-_EeA.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  src: url('https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuI6fAZ9hiJ-Ek-_EeA.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  src: url('https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuGKYAZ9hiJ-Ek-_EeA.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  src: url('https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuFuYAZ9hiJ-Ek-_EeA.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 800;
+  src: url('https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuDyYAZ9hiJ-Ek-_EeA.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 900;
+  src: url('https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuBWYAZ9hiJ-Ek-_EeA.woff2') format('woff2');
+}
+
+/* React Loading Skeleton - как в Lucky Jet */
+@keyframes react-loading-skeleton {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton {
+  --base-color: rgba(139, 92, 246, 0.1);
+  --highlight-color: rgba(139, 92, 246, 0.2);
+  --animation-duration: 1.5s;
+  background-color: var(--base-color);
+  border-radius: 0.5rem;
+  display: inline-flex;
+  line-height: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton::after {
+  content: ' ';
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-image: linear-gradient(
+    90deg,
+    var(--base-color) 0%,
+    var(--highlight-color) 50%,
+    var(--base-color) 100%
+  );
+  transform: translateX(-100%);
+  animation: react-loading-skeleton var(--animation-duration) ease-in-out infinite;
+}
+
+/* Скрыть скроллбар */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Мерцание звёзд */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+/* Анимация появления ошибки */
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-down {
+  animation: slide-down 0.5s ease-out;
+}
+
+/* Анимация краша */
+@keyframes crash {
+  0% { 
+    transform: translateY(0) rotate(-15deg) scale(1); 
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(50px) rotate(45deg) scale(1.2);
+    opacity: 0.8;
+  }
+  100% { 
+    transform: translateY(150px) rotate(180deg) scale(0.5); 
+    opacity: 0;
+  }
+}
+
+.animate-crash {
+  animation: crash 0.8s ease-in forwards;
+}
+
+/* Взлёт */
+@keyframes takeoff {
+  0% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(-50px) scale(1.1); }
+}
+
+.animate-takeoff {
+  animation: takeoff 0.5s ease-out forwards;
+}
+
+/* Пульсация для огня */
+@keyframes fire-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(0.9); }
+}
+
+/* Глобальные стили - Lucky Jet цветовая схема */
+body {
+  background: #060211;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 100vh;
+}
+
+/* Для Telegram WebApp - Lucky Jet тема */
+html {
+  --tg-theme-bg-color: #060211;
+  --tg-theme-text-color: #ffffff;
+  --tg-theme-hint-color: #999999;
+  --tg-theme-link-color: #A05DFF;
+  --tg-theme-button-color: #A05DFF;
+  --tg-theme-button-text-color: #ffffff;
+}
+
+/* ===== LUCKY JET ANIMATIONS ===== */
+
+/* Эффект блеска для истории */
+@keyframes shine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Пульсация свечения - как в оригинале */
+@keyframes shinePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.85); }
+}
+
+/* Пульсация звёзд */
+@keyframes starPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+/* Прыжок букв */
+@keyframes letterJump {
+  0%, 20%, 100% { transform: translateY(0); }
+  7% { transform: translateY(10px); }
+  14% { transform: translateY(-20px); }
+}
+
+/* Движение персонажа - покачивание в воздухе */
+@keyframes manMove {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(5px, -8px); }
+  50% { transform: translate(-3px, -4px); }
+  75% { transform: translate(-5px, -10px); }
+}
+
+/* Анимация полёта персонажа по кривой */
+@keyframes flyPath {
+  0% {
+    transform: translate(0, 0) rotate(-15deg);
+  }
+  100% {
+    transform: translate(200px, -150px) rotate(-15deg);
+  }
+}
+
+/* Огонь джетпака - flickering */
+@keyframes jetFlame {
+  0%, 100% { 
+    transform: scaleY(1) scaleX(1);
+    opacity: 1;
+  }
+  25% {
+    transform: scaleY(1.2) scaleX(0.9);
+    opacity: 0.9;
+  }
+  50% { 
+    transform: scaleY(0.9) scaleX(1.1);
+    opacity: 0.85;
+  }
+  75% {
+    transform: scaleY(1.1) scaleX(0.95);
+    opacity: 0.95;
+  }
+}
+
+/* Свечение вокруг персонажа */
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px #A05DFF, 0 0 40px #8e46ff, 0 0 60px rgba(142, 70, 255, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 30px #A05DFF, 0 0 60px #8e46ff, 0 0 80px rgba(142, 70, 255, 0.7);
+  }
+}
+
+/* Частицы следа */
+@keyframes trailParticle {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.3) translateX(-50px);
+  }
+}
+
+/* Мерцание звёзд на фоне */
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* Анимация для траектории */
+@keyframes pathDraw {
+  0% { stroke-dashoffset: 1000; }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* Градиент для кнопок */
+.btn-gradient-green {
+  background: linear-gradient(135deg, #22c55e 0%, #10b981 100%);
+}
+
+.btn-gradient-blue {
+  background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+}
+
+/* Градиент фиолетовый как в Lucky Jet */
+.btn-gradient-purple {
+  background: linear-gradient(135deg, #b172ff 0%, #8e46ff 100%);
+}
+
+/* Свечение */
+.glow-purple {
+  box-shadow: 0 0 20px rgba(142, 70, 255, 0.5), 0 0 40px rgba(142, 70, 255, 0.3);
+}
+
+.glow-green {
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.5), 0 0 40px rgba(34, 197, 94, 0.3);
+}
+
+.glow-orange {
+  box-shadow: 0 0 20px rgba(255, 156, 0, 0.5), 0 0 40px rgba(255, 156, 0, 0.3);
+}
+
+/* Анимация появления множителя */
+@keyframes multiplierPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.animate-multiplier {
+  animation: multiplierPulse 0.5s ease-in-out infinite;
+}
+
+/* Анимация выигрыша */
+@keyframes winBounce {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.1) rotate(-3deg); }
+  50% { transform: scale(1.2) rotate(0deg); }
+  75% { transform: scale(1.1) rotate(3deg); }
+}
+
+.animate-win {
+  animation: winBounce 0.6s ease-out;
+}
+
+/* Shimmer эффект */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Красивые тени для карточек */
+.card-shadow {
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Стеклянный эффект */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Glow эффекты */
+.glow-green {
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.5);
+}
+
+.glow-blue {
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+}
+
+.glow-red {
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+}
+
+/* === LUCKY JET STYLE EFFECTS === */
+
+/* Neon text glow */
+.neon-text {
+  text-shadow: 
+    0 0 5px currentColor,
+    0 0 10px currentColor,
+    0 0 20px currentColor,
+    0 0 40px currentColor;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #ff9c00, #ff6b00, #ff9c00);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientMove 3s ease infinite;
+}
+
+@keyframes gradientMove {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Pulse ring */
+.pulse-ring {
+  animation: pulseRing 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(160, 93, 255, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 15px rgba(160, 93, 255, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(160, 93, 255, 0);
+  }
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Countdown pulse */
+@keyframes countdownPulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.8; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.countdown-pulse {
+  animation: countdownPulse 1s ease-in-out;
+}
+
+/* Win popup */
+@keyframes winPopup {
+  0% { 
+    transform: scale(0) rotate(-180deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2) rotate(10deg);
+  }
+  100% { 
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.animate-win-popup {
+  animation: winPopup 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Shake animation for crash */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+/* Ripple effect for buttons */
+.ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s;
+}
+
+.ripple:active::after {
+  width: 200%;
+  height: 200%;
+}
+
+/* Bet card styles */
+.bet-card {
+  background: linear-gradient(145deg, rgba(43, 12, 88, 0.8), rgba(26, 5, 51, 0.9));
+  border: 1px solid rgba(160, 93, 255, 0.3);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.bet-card:hover {
+  border-color: rgba(160, 93, 255, 0.6);
+  box-shadow: 0 0 20px rgba(160, 93, 255, 0.2);
+}
+
+.bet-card.active {
+  border-color: #A05DFF;
+  box-shadow: 0 0 30px rgba(160, 93, 255, 0.4);
+}
+
+/* Input number styling */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Custom scrollbar for history */
+.custom-scrollbar::-webkit-scrollbar {
+  height: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(160, 93, 255, 0.5);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(160, 93, 255, 0.7);
+}
+
+/* Slot machine number animation */
+@keyframes slotSpin {
+  0% { transform: translateY(-100%); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.slot-number {
+  animation: slotSpin 0.3s ease-out;
+}
+
+/* Money counter animation */
+@keyframes countUp {
+  0% { transform: translateY(20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.count-up {
+  animation: countUp 0.3s ease-out;
+}
+
+/* Floating money animation */
+@keyframes floatUp {
+  0% { 
+    opacity: 1; 
+    transform: translateY(0) scale(1); 
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-50px) scale(1.2);
+  }
+  100% { 
+    opacity: 0; 
+    transform: translateY(-100px) scale(0.8); 
+  }
+}
+
+/* Confetti particle */
+@keyframes confetti {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+.confetti-particle {
+  position: fixed;
+  animation: confetti 3s ease-in-out forwards;
+}
+
+/* Lucky Jet style button */
+.lucky-btn {
+  background: linear-gradient(180deg, #A05DFF 0%, #7B3FD9 100%);
+  border: none;
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-weight: 700;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.lucky-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.lucky-btn:hover::before {
+  left: 100%;
+}
+
+.lucky-btn:active {
+  transform: scale(0.98);
+}
+
+.lucky-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Preset button style */
+.preset-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+  transition: all 0.2s ease;
+}
+
+.preset-btn:hover {
+  background: rgba(160, 93, 255, 0.3);
+  border-color: rgba(160, 93, 255, 0.5);
+}
+
+.preset-btn:active {
+  transform: scale(0.95);
+}
